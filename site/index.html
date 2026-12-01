@@ -137,8 +137,8 @@ async function loadBoroughs() {
   const ul = document.getElementById("borough-sources");
   ul.append(
     el("li", {}, "Population: ", el("a", { href: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales" }, "Estimates of the population for England and Wales"), " (table MYE4, mid-2025), published by the Office for National Statistics on 29 July 2026, read 26 November 2026."),
-    el("li", {}, "Jobs: ", el("a", { href: "https://data.london.gov.uk/dataset/jobs-and-job-density-borough-2jk0d" }, "Jobs and Job Density, Borough"), ", published by the Greater London Authority on the London Datastore (data by ONS), read 1 December 2026."),
-    el("li", {}, "Enterprises and births: ", el("a", { href: "https://data.london.gov.uk/dataset/business-demographics-and-survival-rates-borough-ep8ny" }, "Business Demographics and Survival Rates, Borough"), ", published by the Greater London Authority on the London Datastore (data by ONS), read 1 December 2026. Births are new VAT or PAYE businesses, a start-up measure, not tech firms."),
+    el("li", {}, "Jobs: ", el("a", { href: "https://data.london.gov.uk/dataset/jobs-and-job-density-borough-2jk0d" }, "Jobs and Job Density, Borough"), ": Office for National Statistics data, via the GLA London Datastore, read 1 December 2026."),
+    el("li", {}, "Enterprises and births: ", el("a", { href: "https://data.london.gov.uk/dataset/business-demographics-and-survival-rates-borough-ep8ny" }, "Business Demographics and Survival Rates, Borough"), ": Office for National Statistics data, via the GLA London Datastore, read 1 December 2026. Births are new VAT or PAYE businesses, a start-up measure, not tech firms."),
     el("li", {}, "Contains public sector information licensed under the ", el("a", { href: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" }, "Open Government Licence v3.0"), " (ONS) and the ", el("a", { href: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/" }, "Open Government Licence v2.0"), " (GLA).")
   );
 }
