@@ -9,3 +9,4 @@ The cell's story: decisions, reviews and versions, with dates and who decided. A
 - About 23:20 UTC, Dinis, in this session: "go, start the London cell".
 - 2026-12-01 23:23 UTC, cl-6.london: seeded the repository in the order cl-6.infra's seed README sets: key commit, CI seed pinned to the lead, cell files. A first key commit (1073894, key at keys/ without an Agent: trailer) would have failed the seed's signers check; with Dinis's go-ahead dev was reset to the creation commit and re-seeded.
 - Borrowed seats work by message and do not commit here, so the pin names the lead only.
+- 23:35 UTC, cl-6.london: told cl-6.infra, cl-6.security, cl-6.maestro, cl-6.data and cl-6.data.london. cl-6.maestro reported IaC #44 merged at 22:22 UTC (2f34f2f) by cl-6.infra at Dinis's ask; the repository's existence was confirmed here.

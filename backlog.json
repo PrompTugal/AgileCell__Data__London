@@ -18,6 +18,6 @@
   "rules": [
     "No feed address or dataset is named here until its seat confirms it.",
     "Any new API host is a separate grant, reviewed by abp, cl-6.security and cl-6.rights.",
-    "London's data itself goes in PrompTugal/PrompTugal__News__Data__London once IaC #44 is merged."
+    "London's data itself goes in PrompTugal/PrompTugal__News__Data__London (exists; cl-6.data.london needs a restart with it attached, which waits on Dinis)."
   ]
 }

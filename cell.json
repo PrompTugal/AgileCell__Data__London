@@ -24,6 +24,6 @@
   "site": "held until cl-6.security passes it; switched on by cl-6.infra's follow-up PR",
   "outputs": {
     "site": "london.live.promptugal.news, from site/ via .github/workflows/pages.yml",
-    "data": "PrompTugal/PrompTugal__News__Data__London (IaC #44, waiting to be merged)"
+    "data": "PrompTugal/PrompTugal__News__Data__London (IaC #44 merged; repository seen with git ls-remote 2026-12-01 23:33 UTC)"
   }
 }
