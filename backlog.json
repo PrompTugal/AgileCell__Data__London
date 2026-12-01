@@ -43,7 +43,8 @@
       "what": "Rights check of every source and licence; security review of the page",
       "seat": "cl-6.rights, cl-6.security",
       "done_when": "written pass recorded in chronicle.md",
-      "status": "todo"
+      "status": "doing",
+      "note": "security passed d87ee24 (fc73711); rights: EA and carbon GO, TfL x3 and Open-Meteo HOLD (Dinis D5, and whether this site counts as non-commercial)"
     },
     {
       "id": "S1-6",

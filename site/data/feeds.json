@@ -2,11 +2,53 @@
   "about": "The London feeds already on data.promptugal.news that this site reads. Reported by cl-6.data on 2026-12-01 23:35 UTC and checked by cl-6.london at 23:34 UTC (each latest.json answered 200).",
   "base": "https://data.promptugal.news/api/v1/",
   "feeds": [
-    {"id": "tfl-status", "title": "Tube and rail line status", "upstream": "TfL Unified API", "terms": "TfL Transport Data Service terms (OGL v2.0 with TfL amendments)"},
-    {"id": "tfl-bikepoint", "title": "Santander Cycles docks", "upstream": "TfL Unified API, BikePoint", "terms": "TfL Transport Data Service terms (OGL v2.0 with TfL amendments)"},
-    {"id": "tfl-road-disruptions", "title": "Road disruptions", "upstream": "TfL Unified API, Road disruptions", "terms": "TfL Transport Data Service terms (OGL v2.0 with TfL amendments)"},
-    {"id": "ea-thames-tide", "title": "Tidal Thames levels", "upstream": "Environment Agency flood-monitoring API", "terms": "OGL v3.0, with the EA's acknowledgement"},
-    {"id": "carbon-intensity-london", "title": "Electricity carbon intensity", "upstream": "NESO Carbon Intensity API, London region", "terms": "CC BY 4.0"},
-    {"id": "open-meteo-london", "title": "Weather forecast", "upstream": "Open-Meteo forecast API, 51.5074, -0.1278", "terms": "Open-Meteo free non-commercial terms; cl-6.rights to confirm for this site (S1-5)"}
+    {
+      "id": "tfl-status",
+      "title": "Tube and rail line status",
+      "upstream": "TfL Unified API",
+      "terms": "TfL Transport Data Service terms (OGL v2.0 with TfL amendments)",
+      "shown": false,
+      "held_by": "cl-6.rights, 1 Dec 2026 about 23:45 UTC: TfL terms not read (tfl.gov.uk 403); Dinis decision D5 open"
+    },
+    {
+      "id": "tfl-bikepoint",
+      "title": "Santander Cycles docks",
+      "upstream": "TfL Unified API, BikePoint",
+      "terms": "TfL Transport Data Service terms (OGL v2.0 with TfL amendments)",
+      "shown": false,
+      "held_by": "cl-6.rights, 1 Dec 2026 about 23:45 UTC: TfL terms not read (tfl.gov.uk 403); Dinis decision D5 open"
+    },
+    {
+      "id": "tfl-road-disruptions",
+      "title": "Road disruptions",
+      "upstream": "TfL Unified API, Road disruptions",
+      "terms": "TfL Transport Data Service terms (OGL v2.0 with TfL amendments)",
+      "shown": false,
+      "held_by": "cl-6.rights, 1 Dec 2026 about 23:45 UTC: TfL terms not read (tfl.gov.uk 403); Dinis decision D5 open"
+    },
+    {
+      "id": "ea-thames-tide",
+      "title": "Tidal Thames levels",
+      "upstream": "Environment Agency flood-monitoring API",
+      "terms": "OGL v3.0; acknowledgement: this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+      "shown": true,
+      "cleared_by": "cl-6.rights, 1 Dec 2026 about 23:45 UTC"
+    },
+    {
+      "id": "carbon-intensity-london",
+      "title": "Electricity carbon intensity",
+      "upstream": "NESO Carbon Intensity API, London region",
+      "terms": "CC BY 4.0; credit Carbon Intensity API, National Energy System Operator (NESO)",
+      "shown": true,
+      "cleared_by": "cl-6.rights, 1 Dec 2026 about 23:45 UTC"
+    },
+    {
+      "id": "open-meteo-london",
+      "title": "Weather forecast",
+      "upstream": "Open-Meteo forecast API, 51.5074, -0.1278",
+      "terms": "Open-Meteo free non-commercial terms; cl-6.rights to confirm for this site (S1-5)",
+      "shown": false,
+      "held_by": "cl-6.rights, 1 Dec 2026 about 23:45 UTC: non-commercial terms; held until Dinis says this site counts"
+    }
   ]
 }

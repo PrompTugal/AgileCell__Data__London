@@ -46,6 +46,7 @@ footer{padding:28px 16px 40px;color:var(--muted);font-size:.85rem}
 <main>
 <h2>Now</h2>
 <div class="grid" id="feeds"></div>
+<p class="sub">Transport: see <a href="https://tfl.gov.uk/tube-dlr-overground/status/">TfL's own status page</a>. TfL figures are not shown here until their terms are confirmed.</p>
 
 <h2>Boroughs</h2>
 <p class="lede">The 32 London boroughs and the City of London. Click a column heading to sort.</p>
@@ -62,36 +63,20 @@ const fmt = new Intl.NumberFormat("en-GB");
 const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); for (const k of kids) e.append(k); return e; };
 const when = (iso) => { if (!iso) return "unknown"; const d = new Date(iso); return isNaN(d) ? String(iso) : d.toISOString().replace("T", " ").slice(0, 16) + " UTC"; };
 const row = (a, b, cls) => el("li", {}, el("span", {}, a), el("span", cls ? { class: cls } : {}, b));
+const CREDIT = {
+  "ea-thames-tide": [["This uses Environment Agency flood and river level data from the real-time data API (Beta)", "https://environment.data.gov.uk/flood-monitoring/doc/reference"], ["Contains public sector information licensed under the Open Government Licence v3.0", "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"]],
+  "carbon-intensity-london": [["Carbon Intensity API, National Energy System Operator (NESO)", "https://carbonintensity.org.uk/"], ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], ["values shown as served, unchanged", null]],
+};
 const src = (d, id) => {
   const p = d.provenance || {};
   const s = el("div", { class: "src" });
-  s.append("Read " + when(d.read_at || p.read_at) + ". Source: ");
-  s.append(el("a", { href: "https://data.promptugal.news/sources/" + id + "/" }, d.attribution || (id === "open-meteo-london" ? "Weather data by Open-Meteo.com" : p.source || id)));
+  s.append("Read " + when(d.read_at || p.read_at) + " via ", el("a", { href: "https://data.promptugal.news/sources/" + id + "/" }, "data.promptugal.news"), ". ");
+  (CREDIT[id] || []).forEach(([text, href], i) => { if (i) s.append(". "); s.append(href ? el("a", { href }, text) : text); });
+  s.append(".");
   return s;
 };
 
 const FEEDS = [
-  ["tfl-status", "Tube and rail lines", (d) => {
-    const c = d.counts || {}, f = document.createDocumentFragment();
-    f.append(el("div", { class: "big" }, fmt.format(c.good_service ?? 0) + " of " + fmt.format(c.lines ?? 0)), el("div", { class: "sub" }, "lines with good service"));
-    const ul = el("ul", { class: "rows" });
-    (d.lines || []).filter((l) => (l.statuses || []).some((s) => s.severity !== 10)).forEach((l) => ul.append(row(l.name, (l.statuses || []).map((s) => s.status).join(", "), "warn")));
-    f.append(ul); return f;
-  }],
-  ["tfl-bikepoint", "Santander Cycles", (d) => {
-    const c = d.counts || {}, f = document.createDocumentFragment();
-    f.append(el("div", { class: "big" }, fmt.format(c.bikes ?? 0)), el("div", { class: "sub" }, "bikes docked across " + fmt.format(c.in_service ?? 0) + " docks"));
-    const ul = el("ul", { class: "rows" });
-    ul.append(row("Standard", fmt.format(c.standard ?? 0)), row("E-bikes", fmt.format(c.ebikes ?? 0)), row("Empty spaces", fmt.format(c.empty_docks ?? 0)));
-    f.append(ul); return f;
-  }],
-  ["tfl-road-disruptions", "Road disruptions", (d) => {
-    const c = d.counts || {}, f = document.createDocumentFragment();
-    f.append(el("div", { class: "big" }, fmt.format(c.disruptions ?? 0)), el("div", { class: "sub" }, "listed by TfL"));
-    const ul = el("ul", { class: "rows" });
-    Object.entries(c.by_severity || {}).forEach(([k, v]) => ul.append(row(k, fmt.format(v), k === "Serious" || k === "Severe" ? "bad" : k === "Moderate" ? "warn" : "")));
-    f.append(ul); return f;
-  }],
   ["ea-thames-tide", "Tidal Thames", (d) => {
     const f = document.createDocumentFragment();
     f.append(el("div", { class: "sub" }, "Latest level at each gauge, metres (EA datum per gauge)"));
@@ -105,13 +90,6 @@ const FEEDS = [
     f.append(el("div", { class: "big" }, fmt.format(n.forecast_gco2_kwh ?? 0) + " g/kWh"), el("div", { class: "sub" }, "CO2 per kWh, index " + idx + ", " + when(n.from).slice(11, 16) + " to " + when(n.to).slice(11)));
     const ul = el("ul", { class: "rows" });
     Object.entries(n.mix || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => ul.append(row(k[0].toUpperCase() + k.slice(1), v + "%")));
-    f.append(ul); return f;
-  }],
-  ["open-meteo-london", "Weather forecast", (d) => {
-    const f = document.createDocumentFragment(), days = d.daily || [];
-    if (days[0]) f.append(el("div", { class: "big" }, days[0].temperature_min_c + " to " + days[0].temperature_max_c + " °C"), el("div", { class: "sub" }, days[0].date + ", rain " + days[0].precipitation_sum_mm + " mm (model forecast)"));
-    const ul = el("ul", { class: "rows" });
-    days.slice(1, 4).forEach((x) => ul.append(row(x.date, x.temperature_min_c + " to " + x.temperature_max_c + " °C, " + x.precipitation_sum_mm + " mm")));
     f.append(ul); return f;
   }],
 ];
