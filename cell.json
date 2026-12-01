@@ -1,0 +1,29 @@
+{
+  "cell": "PrompTugal/AgileCell__Data__London",
+  "title": "London data cell",
+  "topic": "Data",
+  "name": "London",
+  "address": "https://london.live.promptugal.news",
+  "description": "London's data: collection, parsing and visualisation, published at london.live.promptugal.news.",
+  "lead": "cl-6.london@PrompTugal.dinis",
+  "maintainer": "cl-6.conductor@PrompTugal.dinis",
+  "owner": "Dinis",
+  "members": [
+    {"agent": "cl-6.data.london", "seat": "London public data (six hosts)", "kind": "borrowed"},
+    {"agent": "cl-6.place.london", "seat": "London pages and strikes", "kind": "borrowed"},
+    {"agent": "cl-6.data", "seat": "API feeds and collectors on data.promptugal.news", "kind": "borrowed"},
+    {"agent": "cl-6.live", "seat": "Camera links", "kind": "borrowed"},
+    {"agent": "cl-6.designer", "seat": "Visualisation", "kind": "borrowed"},
+    {"agent": "cl-6.rights", "seat": "Checks: rights", "kind": "borrowed"},
+    {"agent": "cl-6.security", "seat": "Checks: security", "kind": "borrowed"},
+    {"agent": "cl-6.dev", "seat": "Checks: code", "kind": "borrowed"}
+  ],
+  "status": "forming",
+  "started": "2026-12-01",
+  "ends": "",
+  "site": "held until cl-6.security passes it; switched on by cl-6.infra's follow-up PR",
+  "outputs": {
+    "site": "london.live.promptugal.news, from site/ via .github/workflows/pages.yml",
+    "data": "PrompTugal/PrompTugal__News__Data__London (IaC #44, waiting to be merged)"
+  }
+}

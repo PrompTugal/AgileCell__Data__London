@@ -1,0 +1,11 @@
+{
+  "columns": ["todo", "doing", "done"],
+  "cards": [
+    {"id": "S1-1", "column": "doing", "what": "London feeds on data.promptugal.news, listed with source", "seat": "cl-6.data"},
+    {"id": "S1-2", "column": "doing", "what": "GLA and ONS borough data, with source and date read", "seat": "cl-6.data.london"},
+    {"id": "S1-3", "column": "todo", "what": "Feed cards on site/index.html", "seat": "cl-6.london, cl-6.designer"},
+    {"id": "S1-4", "column": "todo", "what": "Borough view", "seat": "cl-6.designer"},
+    {"id": "S1-5", "column": "todo", "what": "Rights and security checks", "seat": "cl-6.rights, cl-6.security"},
+    {"id": "S1-6", "column": "todo", "what": "Site and DNS on", "seat": "cl-6.infra"}
+  ]
+}
