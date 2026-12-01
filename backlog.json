@@ -6,14 +6,64 @@
     "scope_source": "cl-6.maestro, cells-proposal.md 'Cell 3', SovereignWebsite/Site__Agent__Maestro__Claude__6 dev, read 2026-12-01 23:14 UTC"
   },
   "backlog": [
-    {"id": "S1-1", "what": "List the London feeds already on data.promptugal.news (TfL status, bike points, road disruptions, Thames tide, carbon intensity, weather): address, fields, upstream source", "seat": "cl-6.data", "done_when": "data/feeds.json here, each entry with its address, upstream source and date read", "status": "todo"},
-    {"id": "S1-2", "what": "GLA and ONS borough datasets, from data.london's six hosts only", "seat": "cl-6.data.london", "done_when": "data/boroughs.json here, each dataset with name, publisher, address, licence and date read", "status": "todo"},
-    {"id": "S1-3", "what": "site/index.html: one card per feed, reading data.promptugal.news only (no new API host); each card shows value, source and read time in UTC", "seat": "cl-6.london with cl-6.designer", "done_when": "page in site/ passes the signers check", "status": "todo"},
-    {"id": "S1-4", "what": "Borough view (table first, map later) of S1-2, each figure with source and date", "seat": "cl-6.designer", "done_when": "32 boroughs and the City, each value sourced", "status": "todo"},
-    {"id": "S1-5", "what": "Rights check of every source and licence; security review of the page", "seat": "cl-6.rights, cl-6.security", "done_when": "written pass recorded in chronicle.md", "status": "todo"},
-    {"id": "S1-6", "what": "Switch on the site and DNS for london.live.promptugal.news", "seat": "cl-6.infra (one-line follow-up PR)", "done_when": "after cl-6.security's post-review", "status": "todo"},
-    {"id": "S2-1", "what": "Strikes page", "seat": "cl-6.place.london", "status": "next"},
-    {"id": "S2-2", "what": "Camera links", "seat": "cl-6.live", "status": "next"}
+    {
+      "id": "S1-1",
+      "what": "List the London feeds already on data.promptugal.news (TfL status, bike points, road disruptions, Thames tide, carbon intensity, weather): address, fields, upstream source",
+      "seat": "cl-6.data",
+      "done_when": "data/feeds.json here, each entry with its address, upstream source and date read",
+      "status": "done",
+      "note": "site/data/feeds.json; cl-6.data reported 23:35 UTC, each latest.json checked 200 with CORS * at 23:34 UTC"
+    },
+    {
+      "id": "S1-2",
+      "what": "GLA and ONS borough datasets, from data.london's six hosts only",
+      "seat": "cl-6.data.london",
+      "done_when": "data/boroughs.json here, each dataset with name, publisher, address, licence and date read",
+      "status": "done",
+      "note": "site/data/boroughs/, copied from PrompTugal__Agent__Data c48edbc; 4 datasets, 33 areas"
+    },
+    {
+      "id": "S1-3",
+      "what": "site/index.html: one card per feed, reading data.promptugal.news only (no new API host); each card shows value, source and read time in UTC",
+      "seat": "cl-6.london with cl-6.designer",
+      "done_when": "page in site/ passes the signers check",
+      "status": "review",
+      "note": "site/index.html built: six live cards, each with source and read time; tested locally, desktop and phone, no errors"
+    },
+    {
+      "id": "S1-4",
+      "what": "Borough view (table first, map later) of S1-2, each figure with source and date",
+      "seat": "cl-6.designer",
+      "done_when": "32 boroughs and the City, each value sourced",
+      "status": "review",
+      "note": "table first (population, jobs, enterprises, births); cl-6.designer to improve, map later"
+    },
+    {
+      "id": "S1-5",
+      "what": "Rights check of every source and licence; security review of the page",
+      "seat": "cl-6.rights, cl-6.security",
+      "done_when": "written pass recorded in chronicle.md",
+      "status": "todo"
+    },
+    {
+      "id": "S1-6",
+      "what": "Switch on the site and DNS for london.live.promptugal.news",
+      "seat": "cl-6.infra (one-line follow-up PR)",
+      "done_when": "after cl-6.security's post-review",
+      "status": "todo"
+    },
+    {
+      "id": "S2-1",
+      "what": "Strikes page",
+      "seat": "cl-6.place.london",
+      "status": "next"
+    },
+    {
+      "id": "S2-2",
+      "what": "Camera links",
+      "seat": "cl-6.live",
+      "status": "next"
+    }
   ],
   "rules": [
     "No feed address or dataset is named here until its seat confirms it.",

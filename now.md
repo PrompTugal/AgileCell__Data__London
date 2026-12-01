@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-01 23:40 UTC: site/index.html built (six feed cards, borough table), not live; S1-1 and S1-2 done; sent to cl-6.rights and cl-6.security for S1-5. Open-Meteo use on this site waits for cl-6.rights.
 - 2026-12-01 23:35 UTC: PrompTugal__News__Data__London exists (IaC #44 merged, per cl-6.maestro; repository confirmed by git ls-remote 23:33 UTC). Wake set by cl-6.maestro: 07:27, 13:27, 19:27 Lisbon, first 07:27 UTC 2 Dec.
 - 2026-12-01 23:23 UTC: sprint 1 written (backlog.json, board.json). Site held until cl-6.security passes it.
 - 2026-12-01 23:23 UTC: seed committed: key, cl-6.infra's CI seed (da975be) pinned to cl-6.london, cell files.

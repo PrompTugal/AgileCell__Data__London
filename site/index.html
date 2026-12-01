@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London Live</title>
+<meta name="description" content="London's public data as it was last read: transport, roads, the Thames, electricity, weather and the boroughs, each value with its source and the time it was read.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5d57;--card:#fff;--line:#e3e0d8;--accent:#0b5cad;--good:#1d7a3a;--warn:#a5520b;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a8a69e;--card:#1e1e1c;--line:#34332f;--accent:#7cb3ff;--good:#6fcf8a;--warn:#f0a35e;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:1100px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font-size:1.9rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:32px 0 12px}
+h3{font-size:1rem;margin:0 0 8px}
+p.lede{color:var(--muted);margin:0 0 8px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}
+.big{font-size:1.6rem;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}
+.sub{color:var(--muted);font-size:.9rem}
+ul.rows{list-style:none;margin:8px 0 0;padding:0;font-size:.92rem}
+ul.rows li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0}
+ul.rows li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.src{margin-top:auto;padding-top:10px;font-size:.8rem;color:var(--muted)}
+a{color:var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--card);cursor:pointer}
+tfoot td{font-weight:600}
+.sources{font-size:.85rem;color:var(--muted)}
+.sources li{margin:4px 0}
+footer{padding:28px 16px 40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>London Live</h1>
+<p class="lede">London's public data as it was last read. Every figure shows where it came from and when it was read, in UTC. Nothing here is a warning service; follow TfL, the Environment Agency and the Met Office for that.</p>
+<p class="sub" id="page-read"></p>
+</header>
+<main>
+<h2>Now</h2>
+<div class="grid" id="feeds"></div>
+
+<h2>Boroughs</h2>
+<p class="lede">The 32 London boroughs and the City of London. Click a column heading to sort.</p>
+<div class="tablewrap"><table id="boroughs"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+<ul class="sources" id="borough-sources"></ul>
+</main>
+<footer>
+<p>Feeds are read in your browser from <a href="https://data.promptugal.news/">data.promptugal.news</a>, which collects them from their publishers. Borough figures are copies of files from the ONS and the GLA London Datastore, read by the London data cell. Made by the PrompTugal London data cell.</p>
+</footer>
+<script>
+"use strict";
+const API = "https://data.promptugal.news/api/v1/";
+const fmt = new Intl.NumberFormat("en-GB");
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); for (const k of kids) e.append(k); return e; };
+const when = (iso) => { if (!iso) return "unknown"; const d = new Date(iso); return isNaN(d) ? String(iso) : d.toISOString().replace("T", " ").slice(0, 16) + " UTC"; };
+const row = (a, b, cls) => el("li", {}, el("span", {}, a), el("span", cls ? { class: cls } : {}, b));
+const src = (d, id) => {
+  const p = d.provenance || {};
+  const s = el("div", { class: "src" });
+  s.append("Read " + when(d.read_at || p.read_at) + ". Source: ");
+  s.append(el("a", { href: "https://data.promptugal.news/sources/" + id + "/" }, d.attribution || (id === "open-meteo-london" ? "Weather data by Open-Meteo.com" : p.source || id)));
+  return s;
+};
+
+const FEEDS = [
+  ["tfl-status", "Tube and rail lines", (d) => {
+    const c = d.counts || {}, f = document.createDocumentFragment();
+    f.append(el("div", { class: "big" }, fmt.format(c.good_service ?? 0) + " of " + fmt.format(c.lines ?? 0)), el("div", { class: "sub" }, "lines with good service"));
+    const ul = el("ul", { class: "rows" });
+    (d.lines || []).filter((l) => (l.statuses || []).some((s) => s.severity !== 10)).forEach((l) => ul.append(row(l.name, (l.statuses || []).map((s) => s.status).join(", "), "warn")));
+    f.append(ul); return f;
+  }],
+  ["tfl-bikepoint", "Santander Cycles", (d) => {
+    const c = d.counts || {}, f = document.createDocumentFragment();
+    f.append(el("div", { class: "big" }, fmt.format(c.bikes ?? 0)), el("div", { class: "sub" }, "bikes docked across " + fmt.format(c.in_service ?? 0) + " docks"));
+    const ul = el("ul", { class: "rows" });
+    ul.append(row("Standard", fmt.format(c.standard ?? 0)), row("E-bikes", fmt.format(c.ebikes ?? 0)), row("Empty spaces", fmt.format(c.empty_docks ?? 0)));
+    f.append(ul); return f;
+  }],
+  ["tfl-road-disruptions", "Road disruptions", (d) => {
+    const c = d.counts || {}, f = document.createDocumentFragment();
+    f.append(el("div", { class: "big" }, fmt.format(c.disruptions ?? 0)), el("div", { class: "sub" }, "listed by TfL"));
+    const ul = el("ul", { class: "rows" });
+    Object.entries(c.by_severity || {}).forEach(([k, v]) => ul.append(row(k, fmt.format(v), k === "Serious" || k === "Severe" ? "bad" : k === "Moderate" ? "warn" : "")));
+    f.append(ul); return f;
+  }],
+  ["ea-thames-tide", "Tidal Thames", (d) => {
+    const f = document.createDocumentFragment();
+    f.append(el("div", { class: "sub" }, "Latest level at each gauge, metres (EA datum per gauge)"));
+    const ul = el("ul", { class: "rows" });
+    (d.gauges || []).forEach((g) => ul.append(row(g.name, g.latest ? g.latest.m.toFixed(2) + " m at " + when(g.latest.at).slice(11) : "no reading")));
+    f.append(ul); return f;
+  }],
+  ["carbon-intensity-london", "Electricity carbon intensity", (d) => {
+    const n = d.now || {}, f = document.createDocumentFragment();
+    const idx = String(n.index || "");
+    f.append(el("div", { class: "big" }, fmt.format(n.forecast_gco2_kwh ?? 0) + " g/kWh"), el("div", { class: "sub" }, "CO2 per kWh, index " + idx + ", " + when(n.from).slice(11, 16) + " to " + when(n.to).slice(11)));
+    const ul = el("ul", { class: "rows" });
+    Object.entries(n.mix || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => ul.append(row(k[0].toUpperCase() + k.slice(1), v + "%")));
+    f.append(ul); return f;
+  }],
+  ["open-meteo-london", "Weather forecast", (d) => {
+    const f = document.createDocumentFragment(), days = d.daily || [];
+    if (days[0]) f.append(el("div", { class: "big" }, days[0].temperature_min_c + " to " + days[0].temperature_max_c + " °C"), el("div", { class: "sub" }, days[0].date + ", rain " + days[0].precipitation_sum_mm + " mm (model forecast)"));
+    const ul = el("ul", { class: "rows" });
+    days.slice(1, 4).forEach((x) => ul.append(row(x.date, x.temperature_min_c + " to " + x.temperature_max_c + " °C, " + x.precipitation_sum_mm + " mm")));
+    f.append(ul); return f;
+  }],
+];
+
+async function loadFeeds() {
+  const grid = document.getElementById("feeds");
+  await Promise.all(FEEDS.map(async ([id, title, render]) => {
+    const card = el("section", { class: "card", "aria-label": title }, el("h3", {}, title));
+    grid.append(card);
+    try {
+      const r = await fetch(API + id + "/latest.json", { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      card.append(render(d), src(d, id));
+    } catch (e) {
+      card.append(el("p", { class: "bad" }, "Could not read this feed just now (" + e.message + ")."));
+    }
+  }));
+}
+
+async function loadBoroughs() {
+  const get = (p) => fetch("data/boroughs/" + p).then((r) => { if (!r.ok) throw new Error(p + ": HTTP " + r.status); return r.json(); });
+  const [pop, jobs, demo] = await Promise.all([get("population.json"), get("jobs.json"), get("business-demography.json")]);
+  const jy = String(jobs.latest_year), dy = String(demo.latest_year);
+  const byCode = (arr) => Object.fromEntries((arr || []).map((a) => [a.code, a]));
+  const J = byCode(jobs.areas), D = byCode(demo.areas);
+  const rows = pop.boroughs.map((b) => {
+    const s = (D[b.code] || {}).series?.[dy] || {};
+    return { name: b.name, pop: b.population_mid_2025, jobs: (J[b.code] || {}).jobs?.[jy], ent: s.active_enterprises, births: s.births, rate: s.birth_rate_pct };
+  });
+  const cols = [
+    ["name", "Borough"], ["pop", "Population, mid-2025"], ["jobs", "Jobs, " + jy], ["ent", "Active enterprises, " + dy], ["births", "Business births, " + dy], ["rate", "Birth rate %, " + dy],
+  ];
+  const t = document.getElementById("boroughs");
+  const show = (v, k) => v === undefined || v === null ? "n/a" : k === "rate" ? Number(v).toFixed(1) : typeof v === "number" ? fmt.format(v) : v;
+  let key = "pop", dir = -1;
+  const draw = () => {
+    const tb = t.tBodies[0]; tb.replaceChildren();
+    [...rows].sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0) * dir).forEach((r) => tb.append(el("tr", {}, ...cols.map(([k]) => el("td", {}, show(r[k], k))))));
+  };
+  t.tHead.append(el("tr", {}, ...cols.map(([k, label]) => { const th = el("th", { scope: "col", tabindex: "0" }, label); const go = () => { dir = key === k ? -dir : (k === "name" ? 1 : -1); key = k; draw(); }; th.addEventListener("click", go); th.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); return th; })));
+  const lon = J["E12000007"] || {};
+  t.tFoot.append(el("tr", {}, el("td", {}, "London"), el("td", {}, show(pop.london_region?.population_mid_2025 ?? pop.london_region?.population)), el("td", {}, show(lon.jobs?.[jy])), el("td", {}, show((D["E12000007"] || {}).series?.[dy]?.active_enterprises)), el("td", {}, show((D["E12000007"] || {}).series?.[dy]?.births)), el("td", {}, show((D["E12000007"] || {}).series?.[dy]?.birth_rate_pct, "rate"))));
+  draw();
+  const ul = document.getElementById("borough-sources");
+  ul.append(
+    el("li", {}, "Population: Office for National Statistics, mid-year population estimates (MYE4), published 29 July 2026, read 26 November 2026. Open Government Licence v3.0."),
+    el("li", {}, "Jobs: GLA London Datastore (author ONS), Jobs and Job Density, Borough, read 1 December 2026. Open Government Licence v2.0."),
+    el("li", {}, "Enterprises and births: GLA London Datastore (author ONS), Business Demographics and Survival Rates, Borough, read 1 December 2026. Open Government Licence v2.0. Births are new VAT or PAYE businesses, a start-up measure, not tech firms."),
+    el("li", {}, "Contains public sector information licensed under the Open Government Licence.")
+  );
+}
+
+document.getElementById("page-read").textContent = "Page opened " + when(new Date().toISOString()) + ".";
+loadFeeds();
+loadBoroughs().catch((e) => document.getElementById("borough-sources").append(el("li", { class: "bad" }, "Could not read the borough files (" + e.message + ").")));
+</script>
+</body>
+</html>
