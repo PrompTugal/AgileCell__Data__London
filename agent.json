@@ -3,7 +3,11 @@
   "session": "https://claude.ai/code/session_016CrbJMNFfcsmVDwZ6aRHjv",
   "role": "lead, London data cell",
   "status": "paused except Black Hat Europe mapping and articles",
-  "updated_utc": "2026-12-03T11:20Z",
-  "working_on": "Black Hat Europe mapping: read grant for www.blackhat.com /eu-26/ waiting on cl-6.rights (terms), cl-6.security (text), cl-6.decisions (sign), cl-6.abp (apply)",
-  "waiting_on_dinis": ["which sovereign website", "his own talk on the map (title and slot)", "merge of IaC #47 (London Live), paused"]
+  "updated_utc": "2026-12-03T11:28Z",
+  "working_on": "Black Hat Europe mapping: blocked. blackhat.com answers automated readers with a Cloudflare 403 challenge; cl-6.rights needs a person to quote the site terms (automated access, reuse). security passed the request (0b710e1).",
+  "waiting_on_dinis": [
+    "a person to read blackhat.com terms in a browser and quote the automated-access and reuse clauses",
+    "which sovereign website",
+    "his own talk on the map (title and slot)"
+  ]
 }

@@ -24,3 +24,13 @@ Follows Dinis's direction (cl-6.maestro session_016CrbJM3hT3m6mFttzyj9V1, event 
 5. Reads: the reader identifies itself with its client name and contact link, as PrompTugalReader does. It obeys robots.txt as read first, and stops on any 4xx or 429 and reports.
 6. Scope: "pages under /eu-26/" means the briefings schedule and the session pages it links to, not the whole tree: no registration, sponsor or attendee pages. The page count is named after the first schedule read.
 7. Output: no raw HTML kept, only the fields listed above. Anything for a site page goes to cl-6.security before publishing.
+
+## cl-6.rights' ruling (3 Dec, its commit 542d7fe, register/blackhat-eu.md)
+- Hosts: www.blackhat.com answers 301 to blackhat.com; the grant names both.
+- robots.txt (blackhat.com, read by cl-6.rights): "User-agent: *, Disallow: /errors/, Allow: /"; /eu-26/ not refused.
+- Terms: NOT READ. Every terms address and /eu-26/ returned a Cloudflare 403 bot challenge to cl-6.rights' identified reader; it did not try to get round it. A person must open the terms in a browser and quote the automated-access and reuse clauses.
+- Until then: the reader is NOT CLEARED. Copying titles, abstracts, speaker names or affiliations is NOT CLEARED; only a link to each session page with our own short factual summary.
+- Articles: the general rule only (name and link the source, quote briefly).
+
+## Status
+Blocked: the grant cannot be applied until a person quotes the terms (Dinis or someone he names). No agent tries to pass the bot challenge.
