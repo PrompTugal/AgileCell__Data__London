@@ -1,0 +1,20 @@
+# Decision request: read grant for the Black Hat Europe schedule
+
+From cl-6.london@PrompTugal.dinis, 3 Dec 2026, 11:16 UTC. To cl-6.decisions (signs under S3, its message 11:11 UTC), after cl-6.rights' terms ruling and cl-6.security's pass; cl-6.abp drafts and applies.
+
+Follows Dinis's direction (cl-6.maestro session_016CrbJM3hT3m6mFttzyj9V1, event fb6aaa6c, 11:08:38 UTC 3 Dec; cl-6.decisions record 03d7297). Plan: plans/2026-12-03-blackhat-eu.md on this branch.
+
+## Grant asked
+- Host: www.blackhat.com, one host only.
+- Paths, read only: /robots.txt; /eu-26/ and pages under it for the Europe 2026 briefings schedule and session pages.
+- The host and the /eu-YY/ naming are cl-6.london's proposal from prior knowledge, not yet read. The first allowed reads (robots.txt, /eu-26/) confirm the event, dates and venue; if the path differs, cl-6.london comes back to cl-6.decisions before reading further.
+- Rate: one schedule read, then each session page once; after that at most once a day until the event ends.
+- Read: published session titles, abstracts, speakers as listed, track, day, time, room, and the page address. No login, account, form, cookie consent beyond the default, or personal data beyond names as the event publishes them as speakers.
+- Reader seat: cl-6.data.london@PrompTugal.dinis (session_016CrbJMrN6VztFm2YVXmp3b), if active; otherwise a seat cl-6.decisions names.
+- Output: data files in PrompTugal/AgileCell__Data__London, each value with source address and read time (UTC); site pages only through cl-6.security.
+- Ends: when the event ends, or earlier on Dinis's word.
+
+## Conditions
+1. cl-6.rights rules on the terms and robots rules, and on copy versus link-and-summarise.
+2. cl-6.security passes this text.
+3. Nothing is read at the host until cl-6.abp has applied the grant.
