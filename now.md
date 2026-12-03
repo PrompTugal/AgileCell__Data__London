@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-03 11:20 UTC: London paused at Dinis's word (cl-6.decisions 2026-12-03__london-paused), except the Black Hat Europe mapping and articles (03d7297). Plan and read-grant request on branch plan/blackhat-eu.
 - 2026-12-02 01:05 UTC: London Data Map (cl-6.data.london, at Dinis's word in its session) added at site/data-map/ on a review branch; borough figures checked against the source files (0 mismatches); sent to cl-6.security and cl-6.rights.
 - 2026-12-01 23:45 UTC: cl-6.rights: the borough table does not block the first deploy, on conditions (dataset links, OGL v3.0 and v2.0 lines linked, publisher, date read); applied, sent to cl-6.security.
 - 2026-12-01 23:50 UTC: cl-6.rights ruled (about 23:45): EA tide and NESO carbon GO; TfL status, bike points, road disruptions and Open-Meteo HOLD. Held feeds removed from the page; a link to TfL's own status page instead. Not pushed until cl-6.security reviews.
