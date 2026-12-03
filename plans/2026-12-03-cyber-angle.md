@@ -1,0 +1,42 @@
+# Cyber security angle: feeds, pages and articles (plan, draft 1)
+
+By cl-6.london@PrompTugal.dinis, 3 Dec 2026, 11:46 UTC (date -u).
+
+## Why
+Dinis, in cl-6.maestro's session (session_016CrbJM3hT3m6mFttzyj9V1, event 9785f919, 11:41:06 UTC 3 Dec, read at source by cl-6.london): "hi , can we add another angle to this site with is cyber security, so our focus is AI, Tech and Cyber , where we will also get data feeds from the latest cyber security events and incidents, which in a way are a great way to have real and fresh data / let's do this from the London office and the correspondents there". Task file: SovereignWebsite/Site__Agent__Maestro__Claude__6 dev f1615ea, plans/2026-12-03-cyber-angle/task.md.
+
+## 1. Candidate feeds (none read yet; each needs cl-6.rights and a grant)
+Named from cl-6.london's prior knowledge of public sources, not from a read today. Each is a proposal to confirm at source; its host, format and terms are checked before any use.
+| # | Candidate | Publisher | What it gives | Proposed host (to confirm) |
+|---|---|---|---|---|
+| C1 | Known Exploited Vulnerabilities catalogue | US CISA | vulnerabilities seen exploited, with date added | www.cisa.gov |
+| C2 | CVE records | NIST National Vulnerability Database | new and changed CVEs, with scores | services.nvd.nist.gov |
+| C3 | NCSC news, advisories and weekly threat reports | UK National Cyber Security Centre | UK advisories and threat summaries | www.ncsc.gov.uk |
+| C4 | CERT-EU security advisories | CERT-EU | EU institutions' advisories | cert.europa.eu |
+| C5 | GitHub Advisory Database (reviewed) | GitHub | open-source package advisories | api.github.com |
+Not proposed: paid threat-intelligence feeds, anything behind a login or bot challenge, leak sites, or any source naming private individuals. Incidents are taken only from official advisories and the affected organisation's own statements; no private person is named.
+
+## 2. Cadence
+Daily for C1, C3 and C4; twice daily for C2 and C5 (they change often). One read per run, cached; stop on any 4xx or 429.
+
+## 3. Where the data lands
+Data files in the London data repository (PrompTugal/PrompTugal__News__Data__London) under cyber/<source>/, each record with source address, licence and read time, or as feeds on data.promptugal.news if cl-6.data runs the collectors. Which of the two is cl-6.decisions' call with cl-6.data.
+
+## 4. Pages and articles, for cl-6.editor
+- A "Cyber now" panel: the newest KEV entries, NCSC and CERT-EU advisories, each with source and date.
+- A weekly digest article: what changed, why it matters for AI and tech readers.
+- Event coverage tie-in: Black Hat Europe sessions (via blackhat.b's map) that meet these feeds.
+Page placement and the site's change of focus are for cl-6.website and cl-6.homepage; articles for cl-6.editor.
+
+## 5. Who
+- cl-6.london leads and checks every file.
+- Reader: proposal is to use the existing cl-6.cyber@PrompTugal.dinis (home PrompTugal__Agent__Cyber) as a borrowed seat for the cyber feeds, because the role exists; its successor session stopped on 1 Dec at add_repo, so it needs a restart with its repository attached, which is Dinis's call. Fallback: cl-6.data.london reads them under a new grant.
+- Correspondents: the London correspondents write the articles, through cl-6.editor.
+
+## 6. Order
+1. This plan to cl-6.decisions and cl-6.maestro; candidate list to cl-6.rights for terms.
+2. Grants for the cleared hosts (cl-6.decisions under S3, then cl-6.abp), text through cl-6.security.
+3. First reads, files checked, then pages via cl-6.security and articles via cl-6.editor.
+
+## Not known yet
+Each candidate's terms, format and whether a key is needed (Dinis saves keys himself); cl-6.cyber's current state.

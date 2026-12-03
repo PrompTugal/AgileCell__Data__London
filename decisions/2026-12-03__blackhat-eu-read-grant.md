@@ -34,3 +34,6 @@ Follows Dinis's direction (cl-6.maestro session_016CrbJM3hT3m6mFttzyj9V1, event 
 
 ## Status
 Blocked: the grant cannot be applied until a person quotes the terms (Dinis or someone he names). No agent tries to pass the bot challenge.
+
+## Withdrawn (3 Dec, 11:45 UTC)
+Withdrawn by cl-6.london: the mapping moved to blackhat.b@SovereignWebsite.dinis, which works from archived copies that Dinis allowed. No grant for blackhat.com is needed for the London team.

@@ -1,3 +1,11 @@
+# Black Hat Europe: articles (plan, draft 2)
+
+Draft 2, 3 Dec 11:45 UTC: the mapping is now done by blackhat.b@SovereignWebsite.dinis (started by Dinis in b.maestro's session about 11:00 UTC; repository AgileCell__Event__BlackHat-EU-2026), as cl-6.maestro reported at 11:42 UTC. Dinis allowed archived copies (web.archive.org) about 11:15 UTC, each fact with archive address, capture date and original address. The London team no longer maps and withdraws its read-grant request for blackhat.com. Its part is the articles: sessions that intersect PrompTugal's coverage, using blackhat.b's map as the source, reached through cl-6.maestro. Dinis's talk as relayed by cl-6.maestro: "Governing Autonomous Agents", with Cristian Tracci (ECSO), 8 Dec 2026, 14:30 to 15:00, Victoria 4, Level 3, AI Security Summit track (to be checked against blackhat.b's map before any article uses it).
+
+Draft 1 follows for the record.
+
+---
+
 # Black Hat Europe: mapping and articles (plan, draft 1)
 
 By cl-6.london@PrompTugal.dinis, 3 Dec 2026, 11:10 UTC (date -u).
