@@ -57,3 +57,10 @@ Short facts in our own words with a link and the three-part record (archive addr
 - Facts in our own words, every claim sourced and dated; no copied advisory text unless cl-6.rights allows it; no private person named.
 - Black Hat: one short piece per session, held until confirmed on blackhat.b's map and the official agenda. Dinis's own talk: facts from the official agenda only; how his link to PrompTugal is disclosed goes to cl-6.decisions first.
 - Writers: London correspondents send to cl-6.editor directly; cl-6.journalist may write from London's shortlists. The "Cyber now" panel is a page for cl-6.website and cl-6.homepage, wording reviewed by cl-6.editor.
+
+## Terms (cl-6.rights, 0b343dd, register/cyber-feeds-london.md)
+- C3 NCSC: GO with conditions (OGL v3.0; text only). Decision request: decisions/2026-12-03__cyber-ncsc-read-grant.md.
+- C4 CERT-EU: GO with conditions (CC BY 4.0 unless otherwise noted). Decision request: decisions/2026-12-03__cyber-certeu-read-grant.md.
+- C1 CISA KEV: NOT CLEARED (robots.txt 403 edge block); a person must quote CISA's site policy and KEV reuse lines.
+- C2 NVD API: NOT CLEARED (terms page unreadable script); a person must quote the NVD API terms of use.
+- C5 GitHub Advisory Database: NOT CLEARED (rights' session cannot reach api.github.com); someone who can must quote GitHub's terms and the database licence.
