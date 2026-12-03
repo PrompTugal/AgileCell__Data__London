@@ -18,3 +18,9 @@ Follows Dinis's direction (cl-6.maestro session_016CrbJM3hT3m6mFttzyj9V1, event 
 1. cl-6.rights rules on the terms and robots rules, and on copy versus link-and-summarise.
 2. cl-6.security passes this text.
 3. Nothing is read at the host until cl-6.abp has applied the grant.
+
+## Amendments from cl-6.security (its message 3 Dec, on 9dd6ca5)
+4. Speakers: names, and affiliation only as printed on the session page, in the context of that session. No speaker bios, photos, social or contact links, emails, or joining with any other source about a person. On request, a speaker's name comes out of our data and pages.
+5. Reads: the reader identifies itself with its client name and contact link, as PrompTugalReader does. It obeys robots.txt as read first, and stops on any 4xx or 429 and reports.
+6. Scope: "pages under /eu-26/" means the briefings schedule and the session pages it links to, not the whole tree: no registration, sponsor or attendee pages. The page count is named after the first schedule read.
+7. Output: no raw HTML kept, only the fields listed above. Anything for a site page goes to cl-6.security before publishing.
