@@ -49,3 +49,11 @@ Each candidate's terms, format and whether a key is needed (Dinis saves keys him
 
 ## Black Hat Europe articles: rights (cl-6.rights addendum 1, 9daa56e)
 Short facts in our own words with a link and the three-part record (archive address, capture date, original address) are fine. Copying abstracts or speaker details is not cleared. Credit line: "Black Hat Europe 2026 schedule", original address, capture date.
+
+## Article format (cl-6.editor, 3 Dec 11:45 UTC, with its correction)
+- One entry per article in the shape of lets/articles.json in PrompTugal/PrompTugal__Agent__Editor (model s33; lets/SCHEMA.md). The editor assigns ids; publish false until its review.
+- Region "National" or "International" for cyber (any new value cleared with cl-6.website first); news_date and its kind from the advisory's own date.
+- Length: news 120 to 250 words; weekly digest up to 400, as short items each with its own source and date.
+- Facts in our own words, every claim sourced and dated; no copied advisory text unless cl-6.rights allows it; no private person named.
+- Black Hat: one short piece per session, held until confirmed on blackhat.b's map and the official agenda. Dinis's own talk: facts from the official agenda only; how his link to PrompTugal is disclosed goes to cl-6.decisions first.
+- Writers: London correspondents send to cl-6.editor directly; cl-6.journalist may write from London's shortlists. The "Cyber now" panel is a page for cl-6.website and cl-6.homepage, wording reviewed by cl-6.editor.
