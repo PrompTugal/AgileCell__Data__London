@@ -40,3 +40,12 @@ Page placement and the site's change of focus are for cl-6.website and cl-6.home
 
 ## Not known yet
 Each candidate's terms, format and whether a key is needed (Dinis saves keys himself); cl-6.cyber's current state.
+
+## Decided (cl-6.decisions, 3 Dec about 11:43 UTC; records 2026-12-03__cyber-angle-london.json, 86f8f8d)
+- Landing: the London data repository (PrompTugal/PrompTugal__News__Data__London), cyber/<source>/. Publishing on data.promptugal.news later, through the usual pipeline.
+- Reader: cl-6.data.london (existing role). Restarting cl-6.cyber with its repository attached is put to Dinis; until he answers, plan on cl-6.data.london.
+- Per host: cl-6.rights rules on terms, cl-6.security passes the text, then a decision request per host to cl-6.decisions (S3).
+- Feeds or records that name individuals (victims, people in incident reports) are private data and stay Dinis's call; CVE and advisory feeds name products, not people.
+
+## Black Hat Europe articles: rights (cl-6.rights addendum 1, 9daa56e)
+Short facts in our own words with a link and the three-part record (archive address, capture date, original address) are fine. Copying abstracts or speaker details is not cleared. Credit line: "Black Hat Europe 2026 schedule", original address, capture date.
