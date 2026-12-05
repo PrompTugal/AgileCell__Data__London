@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-05 00:41 UTC: london.live.promptugal.news published at Dinis's word (cl-6.infra session, event a57f076a, 00:40:50 UTC 5 Dec: "we can go ahead with london.live"). Site content as passed by cl-6.security (e93de94).
 - 2026-12-02 01:05 UTC: London Data Map (cl-6.data.london, at Dinis's word in its session) added at site/data-map/ on a review branch; borough figures checked against the source files (0 mismatches); sent to cl-6.security and cl-6.rights.
 - 2026-12-01 23:45 UTC: cl-6.rights: the borough table does not block the first deploy, on conditions (dataset links, OGL v3.0 and v2.0 lines linked, publisher, date read); applied, sent to cl-6.security.
 - 2026-12-01 23:50 UTC: cl-6.rights ruled (about 23:45): EA tide and NESO carbon GO; TfL status, bike points, road disruptions and Open-Meteo HOLD. Held feeds removed from the page; a link to TfL's own status page instead. Not pushed until cl-6.security reviews.
